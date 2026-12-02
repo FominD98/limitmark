@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll) — serve the prebuilt static files as-is.
+exclude:
+  - README.md
+  - _build
+include:
+  - llms.txt
