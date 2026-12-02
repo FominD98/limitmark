@@ -22,7 +22,11 @@ STORE_URL = "https://apps.microsoft.com/detail/" + STORE_ID
 TODAY = "2026-12-02"
 
 # Launch offer: Store sale "Free launch" = $0 until 2027-02-01 00:00 UTC.
-FREE_LAUNCH = os.environ.get("LM_FREE_LAUNCH", "1") == "1"
+# Rebuilding after that date drops the offer automatically; the inline OFFER_JS also hides it
+# in already-published pages once the date has passed. LM_FREE_LAUNCH=0/1 overrides.
+OFFER_ENDS_UTC = _dt.datetime(2027, 2, 1, tzinfo=_dt.timezone.utc)
+_env = os.environ.get("LM_FREE_LAUNCH")
+FREE_LAUNCH = (_env == "1") if _env in ("0", "1") else _dt.datetime.now(_dt.timezone.utc) < OFFER_ENDS_UTC
 OFFER_END_HUMAN = "January 31, 2027"
 OFFER_END_ISO = "2027-01-31"
 BASE_PRICE = "9.99"
@@ -35,21 +39,32 @@ def store(cid):
     return f"{STORE_URL}?cid=lm_site_{cid}"
 
 
+REGULAR_PRICE_LINE = f"${BASE_PRICE} one-time on the Microsoft Store, with a 7-day free trial."
+
+# Hides the launch offer in published pages after the sale ends, even if nobody rebuilds the site.
+OFFER_JS = ("<script>if(Date.now()>=Date.UTC(2027,1,1)){document.querySelectorAll('.offer').forEach(function(e){e.remove()});"
+            "document.querySelectorAll('.price-line').forEach(function(e){e.textContent=e.getAttribute('data-after')})}</script>")
+
+
 def price_line():
     if FREE_LAUNCH:
         return (f"Launch offer: free on the Microsoft Store until {OFFER_END_HUMAN} "
                 f"(regular price ${BASE_PRICE}).")
-    return f"${BASE_PRICE} one-time on the Microsoft Store, with a 7-day free trial."
+    return REGULAR_PRICE_LINE
+
+
+def price_html():
+    return f'<span class="price-line" data-after="{html.escape(REGULAR_PRICE_LINE)}">{html.escape(price_line())}</span>'
 
 
 def cta_block(cid, heading="Keep your limits in view"):
-    badge = ("<span class=\"pill pill-hot\">Free until Jan 31</span>" if FREE_LAUNCH else "")
+    badge = ("<span class=\"pill pill-hot offer\">Free until Jan 31</span>" if FREE_LAUNCH else "")
     return f"""
 <aside class="cta">
   <div class="cta-text">
     <p class="cta-h">{heading} {badge}</p>
     <p>LimitMark shows Claude Code, Codex, Cursor, Copilot and OpenRouter limits, reset times and spend
-    in one Windows 11 window and tray icon. {html.escape(price_line())}</p>
+    in one Windows 11 window and tray icon. {price_html()}</p>
   </div>
   <a class="btn btn-store" href="{store(cid)}" rel="noopener">{STORE_SVG}<span>Get it from Microsoft Store</span></a>
 </aside>"""
@@ -187,7 +202,8 @@ def app_schema():
 
 def faq_schema(faq):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}}
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a.replace("{{PRICE_LINE}}", price_line()))}}
         for q, a in faq]}
 
 
@@ -228,12 +244,12 @@ def render(page):
         body = body.replace("{{CTA:%s}}" % cid, cta_block(cid))
     for cid in set(__import__("re").findall(r"\{\{STORE:([a-z_]+)\}\}", body)):
         body = body.replace("{{STORE:%s}}" % cid, store(cid))
-    body = body.replace("{{STORE_SVG}}", STORE_SVG).replace("{{PRICE_LINE}}", html.escape(price_line()))
+    body = body.replace("{{STORE_SVG}}", STORE_SVG).replace("{{PRICE_LINE}}", price_html())
     body = body.replace("{{GUIDES}}", guides_grid(exclude=slug))
 
     promo = ""
     if FREE_LAUNCH:
-        promo = (f'<div class="promo">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until '
+        promo = (f'<div class="promo offer">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until '
                  f'{OFFER_END_HUMAN}. <a href="{store("promo_" + slug)}" rel="noopener">Get it now &rarr;</a></div>')
 
     gv = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
@@ -271,6 +287,7 @@ def render(page):
 {body}
 </main>
 {FOOTER.format(guide_links=guide_links(), store_footer=store('footer_' + slug))}
+{OFFER_JS if FREE_LAUNCH else ''}
 </body>
 </html>
 """
@@ -297,6 +314,20 @@ def privacy_page():
             "body": '<section><div class="prose"><article>' + inner + "</article></div></section>"}
 
 
+def sync_readme():
+    """Keep the README launch-offer line in step with FREE_LAUNCH (between offer markers)."""
+    import re
+    path = os.path.join(ROOT, "README.md")
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    line = (f"> **Launch offer:** free on the Microsoft Store until {OFFER_END_HUMAN} (regular price ${BASE_PRICE})."
+            if FREE_LAUNCH else "> " + REGULAR_PRICE_LINE)
+    new = re.sub(r"<!-- offer:start -->.*?<!-- offer:end -->",
+                 lambda m: "<!-- offer:start -->\n" + line + "\n<!-- offer:end -->", text, flags=re.S)
+    if new != text:
+        write("README.md", new)
+
+
 def write(name, text):
     with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
@@ -317,6 +348,7 @@ def main():
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
     write("llms.txt", P.llms_txt(BASE, STORE_URL, price_line()))
+    sync_readme()
     with open(os.path.join(ROOT, "_build", "urls.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(u for u, _ in urls) + "\n")
     print("built", len(all_pages) + 1, "pages; FREE_LAUNCH =", FREE_LAUNCH)

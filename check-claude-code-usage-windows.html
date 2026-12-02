@@ -96,7 +96,7 @@ footer a{color:var(--muted)}footer ul{list-style:none;padding:0;margin:0}footer 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to check Claude Code usage on Windows","description":"Four ways to see Claude Code usage on Windows: /usage, claude.ai settings, ccusage logs and an always-on tray monitor — and what each one actually measures.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"LimitMark","url":"https://fomind98.github.io/limitmark/"},"publisher":{"@type":"Organization","name":"HorusL"},"image":"https://fomind98.github.io/limitmark/img/og.png","mainEntityOfPage":"https://fomind98.github.io/limitmark/check-claude-code-usage-windows.html"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LimitMark","item":"https://fomind98.github.io/limitmark/"},{"@type":"ListItem","position":2,"name":"Check Claude Code usage on Windows","item":"https://fomind98.github.io/limitmark/check-claude-code-usage-windows.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between ccusage and my plan limit?","acceptedAnswer":{"@type":"Answer","text":"ccusage adds up tokens and estimated API-price cost from Claude Code's local log files. Your plan limit is the percentage of your 5-hour and weekly allowance Anthropic says you have used. They answer different questions; the plan limit is what decides when you get blocked."}},{"@type":"Question","name":"Can I see usage for two Claude Code accounts on one PC?","acceptedAnswer":{"@type":"Answer","text":"Yes, if each account lives in its own Claude Code profile (a separate config directory). /usage shows one profile at a time; LimitMark can show several profiles side by side."}},{"@type":"Question","name":"Does checking usage cost anything?","acceptedAnswer":{"@type":"Answer","text":"No. /usage, the claude.ai usage page and LimitMark only read usage information and do not send prompts."}}]}</script>
 </head>
 <body>
-<div class="promo">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_check-claude-code-usage-windows" rel="noopener">Get it now &rarr;</a></div>
+<div class="promo offer">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_check-claude-code-usage-windows" rel="noopener">Get it now &rarr;</a></div>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="img/logo.png" alt="" width="30" height="30">LimitMark</a>
   <nav class="links" aria-label="Main">
@@ -163,9 +163,9 @@ never sends a prompt, so it does not spend allowance.</p>
 
 <aside class="cta">
   <div class="cta-text">
-    <p class="cta-h">Keep your limits in view <span class="pill pill-hot">Free until Jan 31</span></p>
+    <p class="cta-h">Keep your limits in view <span class="pill pill-hot offer">Free until Jan 31</span></p>
     <p>LimitMark shows Claude Code, Codex, Cursor, Copilot and OpenRouter limits, reset times and spend
-    in one Windows 11 window and tray icon. Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</p>
+    in one Windows 11 window and tray icon. <span class="price-line" data-after="$9.99 one-time on the Microsoft Store, with a 7-day free trial.">Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</span></p>
   </div>
   <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_check_claude_code" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg><span>Get it from Microsoft Store</span></a>
 </aside>
@@ -211,5 +211,6 @@ has its own credentials and its own limits, and a monitor can show them next to 
     <li><a href="https://github.com/FominD98/limitmark">GitHub</a></li>
   </ul></div>
 </div></footer>
+<script>if(Date.now()>=Date.UTC(2027,1,1)){document.querySelectorAll('.offer').forEach(function(e){e.remove()});document.querySelectorAll('.price-line').forEach(function(e){e.textContent=e.getAttribute('data-after')})}</script>
 </body>
 </html>

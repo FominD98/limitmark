@@ -32,8 +32,7 @@ FEATURE_LIST = [
 
 INDEX_FAQ = [
     ("Is LimitMark free?",
-     "During the launch offer LimitMark is free on the Microsoft Store until January 31, 2027. After that the "
-     "regular price is $9.99 one-time, with a 7-day free trial. A copy you get from the Store during the offer "
+     "{{PRICE_LINE}} It is a one-time purchase, not a subscription, and a copy you get from the Store "
      "stays in your Microsoft account."),
     ("Which services does it track?",
      "Claude (Claude Code CLI profiles and the Claude desktop app on Windows), OpenAI Codex (via the official Codex CLI "

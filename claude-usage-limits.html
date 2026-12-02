@@ -96,7 +96,7 @@ footer a{color:var(--muted)}footer ul{list-style:none;padding:0;margin:0}footer 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude usage limits explained: the 5-hour session and weekly caps","description":"How Claude's rolling 5-hour session limit and weekly limits work on Pro, Max and Team, when they reset, and how to check what's left on Windows.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"LimitMark","url":"https://fomind98.github.io/limitmark/"},"publisher":{"@type":"Organization","name":"HorusL"},"image":"https://fomind98.github.io/limitmark/img/og.png","mainEntityOfPage":"https://fomind98.github.io/limitmark/claude-usage-limits.html"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LimitMark","item":"https://fomind98.github.io/limitmark/"},{"@type":"ListItem","position":2,"name":"Claude usage limits explained","item":"https://fomind98.github.io/limitmark/claude-usage-limits.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does the Claude 5-hour limit reset?","acceptedAnswer":{"@type":"Answer","text":"The session window starts with your first message after the previous window ended and lasts five hours. When it ends, your session allowance is available again. Starting a new chat or running /clear does not reset it."}},{"@type":"Question","name":"Is the weekly limit separate from the 5-hour limit?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both apply at the same time. You can have room left in the current 5-hour session and still be blocked because the weekly limit is used up, and the other way round."}},{"@type":"Question","name":"Do Claude Code and the Claude app share limits?","acceptedAnswer":{"@type":"Answer","text":"Yes. On a Pro, Max or Team plan, Claude Code and chat on claude.ai or the desktop app draw from the same allowance."}},{"@type":"Question","name":"Where can I see my Claude usage?","acceptedAnswer":{"@type":"Answer","text":"On claude.ai under Settings, Usage; with the /usage command in Claude Code; or continuously with a desktop monitor such as LimitMark on Windows."}}]}</script>
 </head>
 <body>
-<div class="promo">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_claude-usage-limits" rel="noopener">Get it now &rarr;</a></div>
+<div class="promo offer">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_claude-usage-limits" rel="noopener">Get it now &rarr;</a></div>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="img/logo.png" alt="" width="30" height="30">LimitMark</a>
   <nav class="links" aria-label="Main">
@@ -162,9 +162,9 @@ several accounts at once.</li>
 
 <aside class="cta">
   <div class="cta-text">
-    <p class="cta-h">Keep your limits in view <span class="pill pill-hot">Free until Jan 31</span></p>
+    <p class="cta-h">Keep your limits in view <span class="pill pill-hot offer">Free until Jan 31</span></p>
     <p>LimitMark shows Claude Code, Codex, Cursor, Copilot and OpenRouter limits, reset times and spend
-    in one Windows 11 window and tray icon. Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</p>
+    in one Windows 11 window and tray icon. <span class="price-line" data-after="$9.99 one-time on the Microsoft Store, with a 7-day free trial.">Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</span></p>
   </div>
   <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_claude_limits" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg><span>Get it from Microsoft Store</span></a>
 </aside>
@@ -211,5 +211,6 @@ each has its own windows. Keep both visible so you know which one has room.</li>
     <li><a href="https://github.com/FominD98/limitmark">GitHub</a></li>
   </ul></div>
 </div></footer>
+<script>if(Date.now()>=Date.UTC(2027,1,1)){document.querySelectorAll('.offer').forEach(function(e){e.remove()});document.querySelectorAll('.price-line').forEach(function(e){e.textContent=e.getAttribute('data-after')})}</script>
 </body>
 </html>

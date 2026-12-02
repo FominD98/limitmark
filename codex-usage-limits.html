@@ -96,7 +96,7 @@ footer a{color:var(--muted)}footer ul{list-style:none;padding:0;margin:0}footer 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Codex usage limits: how they work and how to check what is left","description":"How OpenAI Codex 5-hour and weekly usage windows work on ChatGPT plans, how to read /status, and how to keep remaining Codex usage visible on Windows.","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"LimitMark","url":"https://fomind98.github.io/limitmark/"},"publisher":{"@type":"Organization","name":"HorusL"},"image":"https://fomind98.github.io/limitmark/img/og.png","mainEntityOfPage":"https://fomind98.github.io/limitmark/codex-usage-limits.html"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LimitMark","item":"https://fomind98.github.io/limitmark/"},{"@type":"ListItem","position":2,"name":"Codex usage limits","item":"https://fomind98.github.io/limitmark/codex-usage-limits.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I check my remaining Codex usage?","acceptedAnswer":{"@type":"Answer","text":"Run /status in the Codex CLI to see the remaining percentage for each usage window and when it resets, or open the usage page in Codex settings. On Windows, LimitMark can show it continuously."}},{"@type":"Question","name":"Does Codex usage share limits with ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Codex is included with ChatGPT plans and its limits are tied to the ChatGPT account you sign in with. Check OpenAI's Codex pricing page for how your plan is metered."}},{"@type":"Question","name":"Why does /status say I have usage left but Codex says I hit the limit?","acceptedAnswer":{"@type":"Answer","text":"Users have reported mismatches between /status, warning banners and the actual limit state. If it happens, compare with the usage page in Codex settings and check again after the reset time."}}]}</script>
 </head>
 <body>
-<div class="promo">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_codex-usage-limits" rel="noopener">Get it now &rarr;</a></div>
+<div class="promo offer">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_codex-usage-limits" rel="noopener">Get it now &rarr;</a></div>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="img/logo.png" alt="" width="30" height="30">LimitMark</a>
   <nav class="links" aria-label="Main">
@@ -145,9 +145,9 @@ CLI and keeps the original observation time, so you never see a stale value pres
 
 <aside class="cta">
   <div class="cta-text">
-    <p class="cta-h">Keep your limits in view <span class="pill pill-hot">Free until Jan 31</span></p>
+    <p class="cta-h">Keep your limits in view <span class="pill pill-hot offer">Free until Jan 31</span></p>
     <p>LimitMark shows Claude Code, Codex, Cursor, Copilot and OpenRouter limits, reset times and spend
-    in one Windows 11 window and tray icon. Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</p>
+    in one Windows 11 window and tray icon. <span class="price-line" data-after="$9.99 one-time on the Microsoft Store, with a 7-day free trial.">Launch offer: free on the Microsoft Store until January 31, 2027 (regular price $9.99).</span></p>
   </div>
   <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_codex_limits" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="#f25022" d="M3 3h8.5v8.5H3z"/><path fill="#7fba00" d="M12.5 3H21v8.5h-8.5z"/><path fill="#00a4ef" d="M3 12.5h8.5V21H3z"/><path fill="#ffb900" d="M12.5 12.5H21V21h-8.5z"/></svg><span>Get it from Microsoft Store</span></a>
 </aside>
@@ -196,5 +196,6 @@ side by side on Windows.</p>
     <li><a href="https://github.com/FominD98/limitmark">GitHub</a></li>
   </ul></div>
 </div></footer>
+<script>if(Date.now()>=Date.UTC(2027,1,1)){document.querySelectorAll('.offer').forEach(function(e){e.remove()});document.querySelectorAll('.price-line').forEach(function(e){e.textContent=e.getAttribute('data-after')})}</script>
 </body>
 </html>

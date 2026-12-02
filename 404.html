@@ -97,7 +97,7 @@ footer a{color:var(--muted)}footer ul{list-style:none;padding:0;margin:0}footer 
 
 </head>
 <body>
-<div class="promo">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_404" rel="noopener">Get it now &rarr;</a></div>
+<div class="promo offer">Launch offer: LimitMark is <strong>free</strong> on the Microsoft Store until January 31, 2027. <a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_site_promo_404" rel="noopener">Get it now &rarr;</a></div>
 <header class="top"><div class="wrap nav">
   <a class="brand" href="./"><img src="img/logo.png" alt="" width="30" height="30">LimitMark</a>
   <nav class="links" aria-label="Main">
@@ -130,5 +130,6 @@ footer a{color:var(--muted)}footer ul{list-style:none;padding:0;margin:0}footer 
     <li><a href="https://github.com/FominD98/limitmark">GitHub</a></li>
   </ul></div>
 </div></footer>
+<script>if(Date.now()>=Date.UTC(2027,1,1)){document.querySelectorAll('.offer').forEach(function(e){e.remove()});document.querySelectorAll('.price-line').forEach(function(e){e.textContent=e.getAttribute('data-after')})}</script>
 </body>
 </html>

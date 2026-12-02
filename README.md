@@ -7,7 +7,9 @@ an always-on-top Mini view and a Windows 11 widget.
 
 <p align="center"><a href="https://apps.microsoft.com/detail/9NVV81X04799?cid=lm_github_readme"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store"></a></p>
 
+<!-- offer:start -->
 > **Launch offer:** free on the Microsoft Store until January 31, 2027 (regular price $9.99).
+<!-- offer:end -->
 
 ![LimitMark showing Codex, Claude 5-hour and weekly limits and OpenRouter spend](img/hero.webp)
 
