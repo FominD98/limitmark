@@ -27,7 +27,8 @@ OFFER_END_HUMAN = "January 31, 2027"
 OFFER_END_ISO = "2027-01-31"
 BASE_PRICE = "9.99"
 
-GOOGLE_VERIFY = os.environ.get("LM_GOOGLE_VERIFY", "")  # Search Console HTML-tag token
+GOOGLE_VERIFY = os.environ.get("LM_GOOGLE_VERIFY", "")  # Search Console HTML-tag token (verified via google*.html file instead)
+BING_VERIFY = "428E9BA4C292BA28B8260D442EE3E192"  # Bing Webmaster Tools msvalidate.01
 
 
 def store(cid):
@@ -236,6 +237,8 @@ def render(page):
                  f'{OFFER_END_HUMAN}. <a href="{store("promo_" + slug)}" rel="noopener">Get it now &rarr;</a></div>')
 
     gv = f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n' if GOOGLE_VERIFY else ""
+    if slug == "index":
+        gv += f'<meta name="msvalidate.01" content="{BING_VERIFY}">\n'
     if slug == "404":  # served for any missing path, so pin relative links to the site root
         gv += f'<base href="{BASE}">\n'
     head = f"""<!doctype html>
